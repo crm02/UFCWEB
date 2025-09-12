@@ -1,25 +1,25 @@
 from bs4 import BeautifulSoup
 import requests
 
-with open('C:/Users/incur/Documents/my_website/my_website/homepage.html') as f:
-    soup = BeautifulSoup(f,'lxml')
-
-print(soup.prettify())
-
-match = soup.title.text
-print(match)
-
-match2 = soup.find('div', class_ ='categories').text
-print(match2)
-
-# HOW TO USE ON ACTUALLY WEBSITE
-
+#with open('C:/Users/incur/Documents/my_website/my_website/homepage.html') as f:
+#    soup = BeautifulSoup(f,'lxml')
+#
+#print(soup.prettify())
+#
+#match = soup.title.text
+#print(match)
+#
+#match2 = soup.find('div', class_ ='categories').text
+#print(match2)
+#
+## HOW TO USE ON ACTUALLY WEBSITE
+#
 source = requests.get('https://www.ufc.com/event/ufc-fight-night-september-13-2025').text
 soup2 = BeautifulSoup(source, 'lxml')
-print(soup2.prettify()) 
-
-ranks = soup2.find('div',class_='c-listing-fight__ranks-row').text
-print(ranks)
+#print(soup2.prettify()) 
+#
+#ranks = soup2.find_all('div',class_='c-listing-fight__ranks-row')
+#print(ranks)
 
 fighter_names = soup2.find('div',class_ ='c-listing-fight__names-row').text
 print(fighter_names)
@@ -39,12 +39,20 @@ print(fighter_red, fighter_red_ranking )
 fighters_in_red = []
 namesRed =soup2.find_all('div',class_='c-listing-fight__corner-name c-listing-fight__corner-name--red')
 
-rank = []
-ranks = soup2.find_all('div',class_='js-listing-fight__corner-rank c-listing-fight__corner-rank')
-for numbers in ranks:
-    if numbers.span:
-        rank.append(numbers.span.text)
-print(rank)
+#rank = []
+#ranks = soup2.find_all('div',class_='js-listing-fight__corner-rank c-listing-fight__corner-rank')
+##for numbers in ranks: 
+##    if numbers.span != None:
+##        rank.append(numbers.span.text)
+##print(rank)
+#
+#for div in ranks:
+#    span = div.find('span')
+#    if span and span.text.strip():
+#        rank.append(span.text.strip())
+#print(rank)
+#
+
 
 for names in namesRed:
     if names.a:
@@ -86,3 +94,5 @@ def get_blue_fighter_pics(soup,class_name):
 #for i in range(len(fighters_in_blue)):
 #    fighters_in_red
 
+#for item in soup2.select(".js-listing-fight__corner-rank c-listing-fight__corner-rank"):
+#    rank = item.select_one()
