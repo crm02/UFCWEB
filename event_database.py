@@ -15,4 +15,16 @@ BLUE_NAMES = 'c-listing-fight__corner-name c-listing-fight__corner-name--blue'
 #blue_figher_names = 
 
 blue_fighters =Noche.get_fighters_in_blue(soup2,BLUE_NAMES)
+
 print(blue_fighters)
+
+
+conn = sqlite3.connect('UFCNoche.db')
+cur = conn.cursor()
+
+
+create = '''CREATE TABLE IF NOT EXISTS Noche(fight_id PRIMARY KEY INTEGER NOT NULL, event_name TEXT NOT NULL, red_figher
+TEXT NOT NULL, blue_fighter TEXT NOT NULL, red_image TEXT, blue_image TEXT)'''
+cur.execute(create)
+
+def insert_into(red_name,blue_name,)

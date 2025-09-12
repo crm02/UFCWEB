@@ -1,4 +1,14 @@
 # This file holds our scraping functions.
+from bs4 import BeautifulSoup
+
+
+
+#def parse_card(html):
+#    soup = BeautifulSoup(html,'lxml')
+#
+#    fighter_in_red = []
+#    namesRed = 
+
 
 
 def get_fighters_in_red(soup,class_name):

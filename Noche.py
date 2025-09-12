@@ -117,7 +117,7 @@ def get_blue_fighter_pics(soup,class_name):
             blue_fighter_pics.append(pics.img['src'])
     return(blue_fighter_pics)
 
-print(get_fighters_in_blue(soup2,'c-listing-fight__corner-name c-listing-fight__corner-name--blue'))
+#print(get_fighters_in_blue(soup2,'c-listing-fight__corner-name c-listing-fight__corner-name--blue'))
 
 #print(ranks)
 
